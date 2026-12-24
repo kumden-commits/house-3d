@@ -76,3 +76,17 @@ for(let yy of [.85,1.05,1.25,1.45])bathBox(780,671,782,696,.025,yy,black,.6);
 bathBox(782,676,784,692,.36,1.23,0xd5c8b6);
 bathBox(848,721,875,746,.012,.035,0xb9b1a5);
 const bathLight=new T.PointLight(0xffd6a1,3,2.5,2);bathLight.position.set(X(820),1.65,Z(775));bathGroup.add(bathLight);
+
+
+// Whole-house warm industrial loft finish
+const loftCanvas=document.createElement('canvas');loftCanvas.width=512;loftCanvas.height=256;const lc=loftCanvas.getContext('2d');lc.fillStyle='#b3a69a';lc.fillRect(0,0,512,256);for(let j=0;j<4;j++)for(let i=-1;i<5;i++){let xx=i*128+(j%2)*64;lc.fillStyle=['#925b46','#a36a50','#805143','#b37b60'][(i+j+8)%4];lc.fillRect(xx+3,j*64+3,122,58);for(let k=0;k<90;k++){lc.fillStyle=k%2?'#ffffff12':'#00000012';lc.fillRect(xx+4+rnd()*119,j*64+4+rnd()*55,3,2)}}const brick=new T.CanvasTexture(loftCanvas);brick.colorSpace=T.SRGBColorSpace;brick.wrapS=brick.wrapT=T.RepeatWrapping;
+for(const m of walls){if(!m.isMesh||m.material.color.getHex()!==wall)continue;const p=m.geometry.parameters;m.material.color.set(0xb8b5ae);if(p.height>2&&(Math.abs(m.position.z-Z(216.5))<.3||Math.abs(m.position.x-X(172.5))<.3||Math.abs(m.position.x-X(700.5))<.2)){const tex=brick.clone();tex.repeat.set(Math.max(p.width,p.depth)/1.6,p.height/.8);tex.needsUpdate=true;m.material.map=tex;m.material.color.set(0xffffff)}m.material.roughness=.95}
+for(const m of s.children){if(!m.isMesh)continue;const color=m.material.color.getHex();if([0xe3dfd3,0xe6dfd4,0xd8c7b4].includes(color))m.material.color.set(0x45494a);if(color===0xb9afa1)m.material.color.set(0x75675d);if(color===0x857e74)m.material.color.set(0x4b5153)}
+for(const d of doors){d.leaf.material.color.set(0x68503b);d.leaf.material.map=oak;d.frame.children.filter(m=>m.isMesh).forEach(m=>m.material.color.set(0x333638))}
+for(const g of walls){if(!g.isGroup)continue;for(const m of g.children){if(m.isMesh&&m.material.color.getHex()===0xf8f7f3)m.material.color.set(0x303638)}}
+const loftFixtures=[];for(const [name,a,b] of rooms){if(name==='Ванная'||name==='Санузел')continue;const g=new T.Group();g.position.set(X(a),2.63,Z(b));s.add(g);loftFixtures.push(g);mesh(.95,.045,.055,0x252729,g,0,0,0);for(const xx of [-.32,0,.32]){const shade=new T.Mesh(new T.CylinderGeometry(.075,.105,.16,20),new T.MeshStandardMaterial({color:0x292b2c,roughness:.55}));shade.position.set(xx,-.11,0);g.add(shade);const bulb=new T.Mesh(new T.SphereGeometry(.047,12,8),new T.MeshStandardMaterial({color:0xffdfaa,emissive:0xffbf70,emissiveIntensity:1.2}));bulb.position.set(xx,-.19,0);g.add(bulb)}}function loftView(){loftFixtures.forEach(g=>g.visible=!top);requestAnimationFrame(loftView)}loftView();
+for(const l of lamps)l.color.set(0xffd1a0);
+// black metal shelving and framed art
+function loftArt(a,b,d,e,y){detail(a,b,d,e,.58,0x282b2d,y);detail(a+.5,b+.5,d-.5,e-.5,.48,0xc3ab91,y)}
+loftArt(466,455,468,489,1.65);loftArt(710,920,712,950,1.65);
+for(const yy of [.4,.85,1.3,1.75]){detail(897,925,934,958,.045,0x9a7654,yy)}for(const aa of [897,932])for(const bb of [925,956])detail(aa,bb,aa+2,bb+2,1.8,0x292b2c,.9);
