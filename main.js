@@ -112,3 +112,19 @@ for(const [a,b,w,d] of [[610,285,2.6,1.1],[650,410,1.1,3.1],[850,345,2.1,2.5],[2
 for(const a of [337,387])for(const b of [508,588]){detail(a-9,b-8,a+9,b+8,.08,0x775c45,.46);detail(a-9,b-8,a+9,b-5,.42,0x775c45,.69);for(const dx of [-7,7])for(const dz of [-6,6])detail(a+dx,b+dz,a+dx+1.5,b+dz+1.5,.45,0x252729,.225)}
 for(const [a,b] of [[850,275],[255,820]]){soft(a-18,b,.76,.55,.17,.37,0xf1e8dc);soft(a+18,b,.76,.55,.17,.37,0xf1e8dc)}
 document.querySelector('#msg').textContent='LOFT 4 · Mobile';
+
+// LOFT 5: detailed architectural finish
+const plasterCanvas=document.createElement('canvas');plasterCanvas.width=plasterCanvas.height=512;const pc=plasterCanvas.getContext('2d');pc.fillStyle='#a39e96';pc.fillRect(0,0,512,512);for(let i=0;i<16000;i++){const v=90+Math.floor(rnd()*130);pc.fillStyle='rgba('+v+','+v+','+v+',.12)';pc.fillRect(rnd()*512,rnd()*512,2+rnd()*9,1+rnd()*4)}const plaster=new T.CanvasTexture(plasterCanvas);plaster.colorSpace=T.SRGBColorSpace;plaster.wrapS=plaster.wrapT=T.RepeatWrapping;for(const m of walls){if(m.isMesh&&m.material.color.getHex()===0xb8b5ae){m.material.map=plaster;m.material.color.set(0xffffff);m.material.bumpMap=plaster;m.material.bumpScale=.009}}
+for(const m of ceilings){m.material.map=plaster;m.material.color.set(0xffffff)}
+const decor=new T.Group();s.add(decor);
+function deco(a,b,d,e,h,y,col){const m=box(a,b,d,e,h,col,y);decor.attach(m);return m}
+function glow(a,b,d,e,y){const m=deco(a,b,d,e,.018,y,0xffd6a0);m.material.emissive.set(0xffbd70);m.material.emissiveIntensity=1.5}
+for(let z=450;z<650;z+=34){deco(190,z,227,z+32,.65,1.92,0x343638);deco(227,z,228,z+32,.62,1.92,0x292b2c)}
+glow(190,450,228,650,1.58);deco(190,450,191,650,.65,1.25,0x77716a);
+for(const z of [456,488,520,552,584,616])deco(228,z,230,z+15,.025,1.72,0x151719);
+for(const [a,b,d,e] of [[515,205,645,207],[239,412,378,414],[768,205,873,207]]){for(let y=1.0;y<2.2;y+=.065)deco(a,b,d,e,.025,y,0x343434)}
+for(const [a,b,col] of [[568,460,0x343536],[583,460,0xa17c51],[598,460,0xeee2d2]])deco(a,b,a+12,b+18,.035,.48,col);
+const vase=new T.Mesh(new T.CylinderGeometry(.075,.11,.23,24),new T.MeshStandardMaterial({color:0x303331,roughness:.28}));vase.position.set(X(580),.62,Z(480));decor.add(vase);
+for(let i=0;i<7;i++){const leaf=new T.Mesh(new T.SphereGeometry(.07,12,8),new T.MeshStandardMaterial({color:0x54704b}));leaf.scale.set(.6,1.6,.45);leaf.position.set(X(580)+Math.cos(i*2)*.1,.78+i*.025,Z(480)+Math.sin(i*2)*.1);decor.add(leaf)}
+for(const [a,b] of [[850,270],[255,815]]){deco(a-35,b-12,a+35,b-9,.85,.68,0x53463d)}
+document.querySelector('#msg').textContent='LOFT 5 · Detail';
