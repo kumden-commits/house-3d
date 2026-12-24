@@ -47,3 +47,32 @@ const toilet=new T.Group();toilet.position.set(X(818),0,Z(684));const porcelain=
 
 // Gold toilet in wardrobe
 const goldToilet=toilet.clone(true);goldToilet.position.set(X(630),0,Z(815));const goldMat=new T.MeshStandardMaterial({color:0xd4a52c,metalness:.78,roughness:.27});goldToilet.traverse(m=>{if(m.isMesh&&m.material===porcelain)m.material=goldMat});s.add(goldToilet);blocks.push([X(630)-.22,Z(815)-.26,X(630)+.22,Z(815)+.45]);
+
+
+// Designer bathroom: warm gray stone, oak, matte black
+const bathGroup=new T.Group();s.add(bathGroup);
+function bathBox(a,b,d,e,h,y,col,metal=0){const m=box(a,b,d,e,h,col,y);m.material.metalness=metal;m.material.roughness=.38;bathGroup.attach(m);return m}
+const black=0x25292a,white=0xf9f8f4;
+// Freestanding bath with rounded interior and rim
+const tub=new T.Group();tub.position.set(X(908),0,Z(718));bathGroup.add(tub);
+function tubPart(geo,col,x,y,z,sx=1,sy=1,sz=1){const m=new T.Mesh(geo,new T.MeshStandardMaterial({color:col,roughness:.25}));m.position.set(x,y,z);m.scale.set(sx,sy,sz);tub.add(m);return m}
+tubPart(new T.SphereGeometry(.5,40,24),white,0,.29,0,.73,.57,1.65);
+const rim=tubPart(new T.TorusGeometry(.46,.045,12,64),white,0,.55,0,.76,1.7,1);rim.rotation.x=-Math.PI/2;
+tubPart(new T.SphereGeometry(.45,32,16),0xd7e0df,0,.52,0,.71,.08,1.64);
+bathBox(930,680,933,684,.78,.39,black,.5);bathBox(921,680,933,684,.035,.78,black,.5);
+blocks.push([X(908)-.38,Z(718)-.83,X(908)+.38,Z(718)+.83]);
+// Floating oak vanity, white vessel sink and mirror
+const vanity=bathBox(785,748,856,782,.42,.62,0xb28b63);vanity.material.map=oak;vanity.material.color.set(0xffffff);
+bathBox(784,747,857,783,.045,.855,0xe8e4de);
+const sink=new T.Mesh(new T.CylinderGeometry(.24,.18,.14,40),new T.MeshStandardMaterial({color:white,roughness:.2}));sink.position.set(X(819),.94,Z(764));bathGroup.add(sink);
+const sinkInner=new T.Mesh(new T.CylinderGeometry(.195,.16,.012,32),new T.MeshStandardMaterial({color:0xc4cecd}));sinkInner.position.set(X(819),1.012,Z(764));bathGroup.add(sinkInner);
+bathBox(817,775,820,778,.22,.99,black,.5);bathBox(817,767,820,778,.025,1.1,black,.5);
+bathBox(790,782,849,784,.78,1.57,0x9aa9ae,.85);const mirrorGlow=bathBox(787,784,852,785,.84,1.57,0xffe5bc);mirrorGlow.material.emissive.set(0xffcc80);mirrorGlow.material.emissiveIntensity=.7;
+blocks.push([X(785),Z(748),X(856),Z(782)]);
+// White toilet, independently retained from wardrobe clone
+const bathWC=toilet.clone(true);bathWC.position.set(X(815),0,Z(682));bathGroup.add(bathWC);blocks.push([X(815)-.22,Z(682)-.26,X(815)+.22,Z(682)+.45]);
+// Towel rail and textiles
+for(let yy of [.85,1.05,1.25,1.45])bathBox(780,671,782,696,.025,yy,black,.6);
+bathBox(782,676,784,692,.36,1.23,0xd5c8b6);
+bathBox(848,721,875,746,.012,.035,0xb9b1a5);
+const bathLight=new T.PointLight(0xffd6a1,3,2.5,2);bathLight.position.set(X(820),1.65,Z(775));bathGroup.add(bathLight);
