@@ -43,3 +43,7 @@ const bathCladding=[bathroomTile(776,661,938,662,2.1,1.05,4,4),bathroomTile(776,
 
 // Bathroom toilet, positioned along the upper wall as on the drawing
 const toilet=new T.Group();toilet.position.set(X(818),0,Z(684));s.add(toilet);const porcelain=new T.MeshStandardMaterial({color:0xf8f8f5,roughness:.24});function toiletPart(g,x,y,z,sx=1,sy=1,sz=1){const m=new T.Mesh(g,porcelain);m.position.set(x,y,z);m.scale.set(sx,sy,sz);toilet.add(m);return m}toiletPart(new T.CylinderGeometry(.15,.12,.29,24),0,.145,.08,1,1,1.25);toiletPart(new T.SphereGeometry(.23,32,16),0,.34,.13,.85,.46,1.35);const seat=toiletPart(new T.TorusGeometry(.17,.035,12,40),0,.435,.14,1,1.3,1);seat.rotation.x=-Math.PI/2;toiletPart(new T.BoxGeometry(.38,.36,.16),0,.52,-.17);const water=new T.Mesh(new T.CircleGeometry(.12,24),new T.MeshStandardMaterial({color:0x8da8ad,roughness:.2}));water.rotation.x=-Math.PI/2;water.position.set(0,.43,.14);toilet.add(water);blocks.push([X(818)-.22,Z(684)-.26,X(818)+.22,Z(684)+.45]);
+
+
+// Gold toilet in wardrobe
+const goldToilet=toilet.clone(true);goldToilet.position.set(X(630),0,Z(815));const goldMat=new T.MeshStandardMaterial({color:0xd4a52c,metalness:.78,roughness:.27});goldToilet.traverse(m=>{if(m.isMesh&&m.material===porcelain)m.material=goldMat});s.add(goldToilet);blocks.push([X(630)-.22,Z(815)-.26,X(630)+.22,Z(815)+.45]);
