@@ -96,13 +96,8 @@ const accent=box(467,240,469,425,2.65,0xffffff,1.325);accent.material.map=brick.
 for(const p of [[350,548],[375,548]]){const g=new T.Group();g.position.set(X(p[0]),2.35,Z(p[1]));s.add(g);mesh(.025,.7,.025,0x252525,g,0,.15,0);const shade=new T.Mesh(new T.ConeGeometry(.19,.22,32,1,true),new T.MeshStandardMaterial({color:0x242424,side:T.DoubleSide}));g.add(shade);loftFixtures.push(g)}
 document.querySelector('#msg').textContent='LOFT · версия 2';
 
-// Enhanced physically based rendering
-r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.15;r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;r.setPixelRatio(Math.min(devicePixelRatio,2));sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-10,right:10,top:10,bottom:-10,near:.1,far:35});sun.target.position.set(5.8,0,6.5);s.add(sun.target);sun.position.set(2,12,3);sun.shadow.bias=-.0004;sun.shadow.normalBias=.025;
-const envScene=new T.Scene();envScene.background=new T.Color(0x777777);for(const [px,py,pz,w,h] of [[0,4,0,8,8],[-4,1,0,3,5],[4,2,0,2,4]]){const panel=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:0xffffff,side:T.DoubleSide}));panel.position.set(px,py,pz);panel.lookAt(0,0,0);envScene.add(panel)}const pmrem=new T.PMREMGenerator(r);s.environment=pmrem.fromScene(envScene,.08).texture;pmrem.dispose();
-const concreteCanvas=document.createElement('canvas');concreteCanvas.width=concreteCanvas.height=512;const cc=concreteCanvas.getContext('2d');cc.fillStyle='#a5a29c';cc.fillRect(0,0,512,512);for(let i=0;i<28000;i++){let v=100+Math.floor(rnd()*100);cc.fillStyle='rgba('+v+','+v+','+v+',0.12)';cc.fillRect(rnd()*512,rnd()*512,1+rnd()*8,1+rnd()*5)}const concrete=new T.CanvasTexture(concreteCanvas);concrete.colorSpace=T.SRGBColorSpace;concrete.wrapS=concrete.wrapT=T.RepeatWrapping;
-for(const m of walls){if(!m.isMesh)continue;if(m.material.color.getHex()===0xb8b5ae){m.material.map=concrete;m.material.color.set(0xffffff);m.material.bumpMap=concrete;m.material.bumpScale=.012}if(m.material.map&&m.material.map.image===loftCanvas){m.material.bumpMap=m.material.map;m.material.bumpScale=.035}}
-s.traverse(m=>{if(m.isMesh){m.castShadow=!m.material.transparent;m.receiveShadow=true;if(m.material.map&&m.material.map.image===tc){m.material.bumpMap=m.material.map;m.material.bumpScale=.008;m.material.roughness=.65}}});
-function cushion(a,b,w,d,y,color){const m=new T.Mesh(new T.SphereGeometry(.5,32,20),new T.MeshStandardMaterial({color,roughness:.94}));m.position.set(X(a),y,Z(b));m.scale.set(w,.24,d);s.add(m);m.castShadow=true;m.receiveShadow=true}
-for(const a of [555,600,645])cushion(a,289,.59,.55,.59,0x82776e);for(const b of [340,385,430,475])cushion(651,b,.55,.58,.59,0x82776e);
-for(const [a,b] of [[550,275],[655,280],[660,465]]){const m=new T.Mesh(new T.SphereGeometry(.5,24,16),new T.MeshStandardMaterial({color:0xb69a79,roughness:1}));m.position.set(X(a),.87,Z(b));m.scale.set(.42,.4,.17);m.rotation.z=.18;s.add(m);m.castShadow=true}
-document.querySelector('#msg').textContent='LOFT · PBR 3';
+
+// Mobile-safe rendering
+r.setPixelRatio(Math.min(devicePixelRatio,1.25));r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.2;r.shadowMap.enabled=false;
+for(const m of walls){if(m.isMesh&&m.material.map){m.material.bumpMap=m.material.map;m.material.bumpScale=.012}}
+document.querySelector('#msg').textContent='LOFT 3 Lite · iPhone';
