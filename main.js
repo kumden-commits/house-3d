@@ -27,7 +27,7 @@ for(const [a,b,d,e] of segs){const w=X(d)-X(a),l=Z(e)-Z(b),g=new T.Group();g.pos
 const doorBtn=document.createElement('button');doorBtn.textContent='Дверь';document.querySelector('header').append(doorBtn);doorBtn.onclick=()=>{if(top)return;let nearest=doors.map(d=>({d,dist:Math.hypot(x-d.frame.position.x,z-d.frame.position.z)})).sort((a,b)=>a.dist-b.dist)[0];if(nearest.dist>1.8){document.querySelector('#msg').textContent='Подойдите ближе к двери';return}nearest.d.open=!nearest.d.open;document.querySelector('#msg').textContent=nearest.d.open?'Дверь открыта':'Дверь закрыта'};
 function doorFree(a,b){for(const d of doors){const p=d.pivot.worldToLocal(new T.Vector3(a,1,b));if(p.x>-.12&&p.x<d.width+.12&&Math.abs(p.z)<.15)return false}return true}
 const oldFree=free;free=function(a,b){return oldFree(a,b)&&doorFree(a,b)};
-function animateDetails(){ceilings.forEach(m=>m.visible=!top);for(const m of walls){if(m.isMesh&&m.geometry.parameters.height>2)m.scale.y=top?.13:1;m.position.y=m.isMesh&&m.geometry.parameters.height>2?(top?m.geometry.parameters.height*.065:1.375):m.position.y};for(const d of doors)d.pivot.rotation.y+=( (d.open?-Math.PI/2:0)-d.pivot.rotation.y)*.16;requestAnimationFrame(animateDetails)}animateDetails();
+function animateDetails(){ceilings.forEach(m=>m.visible=!top);for(const m of walls){if(m.isMesh&&m.geometry.parameters.height>2){m.scale.y=top?.13:1;m.position.y=top?m.geometry.parameters.height*.065:m.geometry.parameters.height/2}};for(const d of doors)d.pivot.rotation.y+=( (d.open?-Math.PI/2:0)-d.pivot.rotation.y)*.16;requestAnimationFrame(animateDetails)}animateDetails();
 document.querySelector('header').style.flexWrap='wrap';
 
 // Dimension overlay: drawing labels, not computed room areas.
@@ -90,3 +90,8 @@ for(const l of lamps)l.color.set(0xffd1a0);
 function loftArt(a,b,d,e,y){detail(a,b,d,e,.58,0x282b2d,y);detail(a+.5,b+.5,d-.5,e-.5,.48,0xc3ab91,y)}
 loftArt(466,455,468,489,1.65);loftArt(710,920,712,950,1.65);
 for(const yy of [.4,.85,1.3,1.75]){detail(897,925,934,958,.045,0x9a7654,yy)}for(const aa of [897,932])for(const bb of [925,956])detail(aa,bb,aa+2,bb+2,1.8,0x292b2c,.9);
+
+// Loft revision 2: prominent accent walls and dining pendants
+const accent=box(467,240,469,425,2.65,0xffffff,1.325);accent.material.map=brick.clone();accent.material.map.repeat.set(2,3);accent.material.map.needsUpdate=true;walls.push(accent);
+for(const p of [[350,548],[375,548]]){const g=new T.Group();g.position.set(X(p[0]),2.35,Z(p[1]));s.add(g);mesh(.025,.7,.025,0x252525,g,0,.15,0);const shade=new T.Mesh(new T.ConeGeometry(.19,.22,32,1,true),new T.MeshStandardMaterial({color:0x242424,side:T.DoubleSide}));g.add(shade);loftFixtures.push(g)}
+document.querySelector('#msg').textContent='LOFT · версия 2';
