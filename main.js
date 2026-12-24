@@ -101,3 +101,14 @@ document.querySelector('#msg').textContent='LOFT · версия 2';
 r.setPixelRatio(Math.min(devicePixelRatio,1.25));r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.2;r.shadowMap.enabled=false;
 for(const m of walls){if(m.isMesh&&m.material.map){m.material.bumpMap=m.material.map;m.material.bumpScale=.012}}
 document.querySelector('#msg').textContent='LOFT 3 Lite · iPhone';
+
+// Mobile-friendly detailed interior
+function soft(a,b,y,w,h,d,col){const m=new T.Mesh(new T.SphereGeometry(.5,24,16),new T.MeshStandardMaterial({color:col,roughness:.95}));m.position.set(X(a),y,Z(b));m.scale.set(w,h,d);s.add(m);return m}
+for(const a of [550,590,630,665]){soft(a,290,.59,.54,.24,.55,0x766c63);soft(a,267,.84,.53,.52,.24,0x81766c)}
+for(const b of [340,380,420,460,500]){soft(650,b,.59,.55,.24,.54,0x766c63);soft(675,b,.84,.24,.52,.53,0x81766c)}
+for(const [a,b] of [[550,285],[650,280],[650,480]]){const p=soft(a,b,.88,.36,.36,.19,0xc0a17d);p.rotation.z=.25}
+const shadowCanvas=document.createElement('canvas');shadowCanvas.width=shadowCanvas.height=128;const sc=shadowCanvas.getContext('2d');const grad=sc.createRadialGradient(64,64,8,64,64,64);grad.addColorStop(0,'rgba(0,0,0,.34)');grad.addColorStop(1,'rgba(0,0,0,0)');sc.fillStyle=grad;sc.fillRect(0,0,128,128);const shadowTex=new T.CanvasTexture(shadowCanvas);
+for(const [a,b,w,d] of [[610,285,2.6,1.1],[650,410,1.1,3.1],[850,345,2.1,2.5],[250,880,1.8,2.5],[360,550,1.5,1.3],[580,470,1.2,1.1]]){const m=new T.Mesh(new T.PlaneGeometry(w,d),new T.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1}));m.rotation.x=-Math.PI/2;m.position.set(X(a),.035,Z(b));s.add(m)}
+for(const a of [337,387])for(const b of [508,588]){detail(a-9,b-8,a+9,b+8,.08,0x775c45,.46);detail(a-9,b-8,a+9,b-5,.42,0x775c45,.69);for(const dx of [-7,7])for(const dz of [-6,6])detail(a+dx,b+dz,a+dx+1.5,b+dz+1.5,.45,0x252729,.225)}
+for(const [a,b] of [[850,275],[255,820]]){soft(a-18,b,.76,.55,.17,.37,0xf1e8dc);soft(a+18,b,.76,.55,.17,.37,0xf1e8dc)}
+document.querySelector('#msg').textContent='LOFT 4 · Mobile';
